@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 14 - DOM Manipulation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body id="pageBody" class="bg-slate-50 text-slate-900 min-h-screen p-6 transition-colors">
+  <div class="max-w-2xl mx-auto space-y-8">
+    <!-- Task 1: Theme Toggle -->
+    <section class="border border-slate-300 rounded-xl p-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">1. Theme Toggle</h2>
+        <button id="themeBtn" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium">
+          Toggle Dark / Light
+        </button>
+      </div>
+    </section>
+
+    <!-- Task 2: Live Character Count -->
+    <section class="border border-slate-300 rounded-xl p-5 space-y-2">
+      <h2 class="text-xl font-bold">2. Live Character Counter</h2>
+      <textarea
+        id="bioInput"
+        rows="3"
+        placeholder="Type your bio here..."
+        class="w-full border border-slate-300 rounded-lg p-3 text-slate-900"
+      ></textarea>
+      <p id="charCount" class="text-sm opacity-80">Characters: 0</p>
+    </section>
+
+    <!-- Task 3: Render Products as Tailwind Cards -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold">3. Product Catalog</h2>
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+    </section>
+  </div>
+
+  <script>
+    // Task 1: Toggle dark/light theme
+    const pageBody = document.getElementById("pageBody");
+    const themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", () => {
+      pageBody.classList.toggle("bg-slate-50");
+      pageBody.classList.toggle("text-slate-900");
+      pageBody.classList.toggle("bg-slate-900");
+      pageBody.classList.toggle("text-slate-100");
+    });
+
+    // Task 2: Live character count
+    const bioInput = document.getElementById("bioInput");
+    const charCount = document.getElementById("charCount");
+
+    bioInput.addEventListener("input", () => {
+      charCount.textContent = `Characters: ${bioInput.value.length}`;
+    });
+
+    // Task 3: Render array of products as Tailwind cards
+    const products = [
+      { name: "Mechanical Keyboard", price: "₹3,499", tag: "Peripherals" },
+      { name: "27-inch IPS Monitor", price: "₹16,999", tag: "Displays" },
+      { name: "USB-C Hub", price: "₹1,299", tag: "Accessories" }
+    ];
+
+    const productGrid = document.getElementById("productGrid");
+    products.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "border border-slate-300 rounded-xl p-4 shadow-sm";
+
+      const badge = document.createElement("span");
+      badge.className = "text-xs font-semibold uppercase text-indigo-500";
+      badge.textContent = item.tag;
+
+      const title = document.createElement("h3");
+      title.className = "font-bold text-base mt-1";
+      title.textContent = item.name;
+
+      const price = document.createElement("p");
+      price.className = "text-sm mt-2 opacity-80";
+      price.textContent = item.price;
+
+      card.append(badge, title, price);
+      productGrid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
