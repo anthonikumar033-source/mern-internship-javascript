@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 18 - Fetch API & REST Basics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 p-6">
+  <div class="max-w-lg mx-auto bg-white border rounded-xl p-6 space-y-6">
+    <!-- Tasks 1 & 2: Fetch Users with Loading & Error States -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h1 class="text-xl font-bold">Intern Directory (GET)</h1>
+        <button id="loadUsersBtn" class="bg-indigo-600 text-white px-4 py-1.5 rounded-lg text-sm">
+          Load Users
+        </button>
+      </div>
+      <p id="statusMsg" class="text-sm text-slate-500 mb-2"></p>
+      <ul id="userList" class="list-disc pl-5 space-y-1 text-slate-800"></ul>
+    </section>
+
+    <hr />
+
+    <!-- Task 3: Send PATCH Request -->
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold">Update Post Title (PATCH)</h2>
+      <button id="patchBtn" class="border border-slate-300 px-4 py-1.5 rounded-lg text-sm hover:bg-slate-100">
+        Send PATCH Request
+      </button>
+      <pre id="patchOutput" class="bg-slate-100 p-3 rounded-lg text-xs overflow-x-auto"></pre>
+    </section>
+  </div>
+
+  <script>
+    const loadUsersBtn = document.getElementById("loadUsersBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const userList = document.getElementById("userList");
+
+    // Tasks 1 & 2: Fetch users and display names with loading & error states
+    loadUsersBtn.addEventListener("click", async () => {
+      statusMsg.textContent = "Loading...";
+      userList.innerHTML = "";
+
+      try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/users");
+        if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+        const users = await res.json();
+
+        statusMsg.textContent = `Loaded ${users.length} users:`;
+        users.forEach((user) => {
+          const li = document.createElement("li");
+          li.textContent = `${user.name} (${user.email})`;
+          userList.appendChild(li);
+        });
+      } catch (err) {
+        statusMsg.textContent = `Failed to load users: ${err.message}`;
+      }
+    });
+
+    // Task 3: PATCH request updating a post title
+    const patchBtn = document.getElementById("patchBtn");
+    const patchOutput = document.getElementById("patchOutput");
+
+    patchBtn.addEventListener("click", async () => {
+      patchOutput.textContent = "Updating...";
+      try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/posts/1", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: "Updated Title by Anthonikumar" })
+        });
+        if (!res.ok) throw new Error(`HTTP Error: ${res.status}`);
+        const data = await res.json();
+        patchOutput.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        patchOutput.textContent = `Error: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
