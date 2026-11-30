@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 16 - Browser Storage</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body id="bodyEl" class="min-h-screen p-6 transition-colors">
+  <div class="max-w-md mx-auto space-y-6 border rounded-xl p-6">
+    <!-- Task 1: Persistent Theme Selector -->
+    <div class="flex items-center justify-between">
+      <h1 class="text-xl font-bold">Browser Storage Demo</h1>
+      <select id="themeSelect" class="border rounded-lg px-3 py-1.5 text-slate-900">
+        <option value="light">Light Theme</option>
+        <option value="dark">Dark Theme</option>
+      </select>
+    </div>
+
+    <!-- Task 2: Page Visit Counter -->
+    <p id="visitDisplay" class="text-sm font-medium"></p>
+
+    <!-- Task 3: Preserve Form Values in sessionStorage -->
+    <form class="space-y-3">
+      <h2 class="font-semibold">Session Draft Form</h2>
+      <input
+        id="draftTitle"
+        type="text"
+        placeholder="Project Title (saved in sessionStorage)"
+        class="w-full border rounded-lg p-2 text-slate-900"
+      />
+      <textarea
+        id="draftNotes"
+        rows="4"
+        placeholder="Write notes here (persists until tab closes)..."
+        class="w-full border rounded-lg p-2 text-slate-900"
+      ></textarea>
+    </form>
+  </div>
+
+  <script>
+    // Task 1: Save and apply theme via localStorage
+    const bodyEl = document.getElementById("bodyEl");
+    const themeSelect = document.getElementById("themeSelect");
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        bodyEl.className = "min-h-screen p-6 bg-slate-900 text-slate-100 transition-colors";
+      } else {
+        bodyEl.className = "min-h-screen p-6 bg-white text-slate-900 transition-colors";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("anthoni_theme") || "light";
+    themeSelect.value = savedTheme;
+    applyTheme(savedTheme);
+
+    themeSelect.addEventListener("change", () => {
+      localStorage.setItem("anthoni_theme", themeSelect.value);
+      applyTheme(themeSelect.value);
+    });
+
+    // Task 2: Page visit counter in localStorage
+    let visits = Number(localStorage.getItem("anthoni_visits") || 0) + 1;
+    localStorage.setItem("anthoni_visits", visits);
+    document.getElementById("visitDisplay").textContent = `Page visits on this browser: ${visits}`;
+
+    // Task 3: Preserve form inputs in sessionStorage
+    const draftTitle = document.getElementById("draftTitle");
+    const draftNotes = document.getElementById("draftNotes");
+
+    draftTitle.value = sessionStorage.getItem("draft_title") || "";
+    draftNotes.value = sessionStorage.getItem("draft_notes") || "";
+
+    draftTitle.addEventListener("input", () => {
+      sessionStorage.setItem("draft_title", draftTitle.value);
+    });
+
+    draftNotes.addEventListener("input", () => {
+      sessionStorage.setItem("draft_notes", draftNotes.value);
+    });
+  </script>
+</body>
+</html>
