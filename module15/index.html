@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 15 - Events & Form Validation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen p-6">
+  <div class="max-w-md mx-auto space-y-8">
+    <!-- Tasks 1 & 2: Registration Form with Confirm Password & Show/Hide Toggle -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+      <h2 class="text-xl font-bold mb-4">Registration Form</h2>
+      <form id="signupForm" class="space-y-3" novalidate>
+        <div>
+          <label for="fullName" class="block text-sm font-medium">Full Name</label>
+          <input id="fullName" type="text" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <div>
+          <label for="email" class="block text-sm font-medium">Email</label>
+          <input id="email" type="email" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <div>
+          <label for="password" class="block text-sm font-medium">Password</label>
+          <input id="password" type="password" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <div>
+          <label for="confirmPassword" class="block text-sm font-medium">Confirm Password</label>
+          <input id="confirmPassword" type="password" class="w-full border rounded-lg p-2 mt-1" />
+        </div>
+        <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+          <input id="togglePwd" type="checkbox" />
+          Show Passwords
+        </label>
+        <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg font-medium">
+          Register
+        </button>
+        <p id="formFeedback" role="status" class="text-sm font-medium"></p>
+      </form>
+    </section>
+
+    <!-- Task 3: Event Delegation on Button List -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+      <h2 class="text-xl font-bold mb-3">Event Delegation Menu</h2>
+      <div id="actionMenu" class="flex flex-wrap gap-2">
+        <button data-action="HTML" class="border px-3 py-1.5 rounded-lg hover:bg-slate-100">HTML</button>
+        <button data-action="CSS" class="border px-3 py-1.5 rounded-lg hover:bg-slate-100">CSS</button>
+        <button data-action="JavaScript" class="border px-3 py-1.5 rounded-lg hover:bg-slate-100">JavaScript</button>
+        <button data-action="React" class="border px-3 py-1.5 rounded-lg hover:bg-slate-100">React</button>
+      </div>
+      <p id="menuStatus" class="text-sm text-slate-600 mt-3">Click any topic above.</p>
+    </section>
+  </div>
+
+  <script>
+    const signupForm = document.getElementById("signupForm");
+    const passwordInput = document.getElementById("password");
+    const confirmInput = document.getElementById("confirmPassword");
+    const togglePwd = document.getElementById("togglePwd");
+    const formFeedback = document.getElementById("formFeedback");
+
+    // Task 2: Show or hide passwords
+    togglePwd.addEventListener("change", () => {
+      const type = togglePwd.checked ? "text" : "password";
+      passwordInput.type = type;
+      confirmInput.type = type;
+    });
+
+    // Task 1: Validate fields & confirm password match
+    signupForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = passwordInput.value;
+      const confirm = confirmInput.value;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (name.length < 3) {
+        formFeedback.textContent = "Name must be at least 3 characters.";
+        formFeedback.className = "text-sm font-medium text-red-600";
+      } else if (!emailRegex.test(email)) {
+        formFeedback.textContent = "Please enter a valid email address.";
+        formFeedback.className = "text-sm font-medium text-red-600";
+      } else if (password.length < 8) {
+        formFeedback.textContent = "Password must be at least 8 characters.";
+        formFeedback.className = "text-sm font-medium text-red-600";
+      } else if (password !== confirm) {
+        formFeedback.textContent = "Passwords do not match.";
+        formFeedback.className = "text-sm font-medium text-red-600";
+      } else {
+        formFeedback.textContent = "Registration successful!";
+        formFeedback.className = "text-sm font-medium text-emerald-600";
+        signupForm.reset();
+      }
+    });
+
+    // Task 3: Single delegated click listener
+    const actionMenu = document.getElementById("actionMenu");
+    const menuStatus = document.getElementById("menuStatus");
+
+    actionMenu.addEventListener("click", (event) => {
+      const btn = event.target.closest("button");
+      if (!btn) return;
+      menuStatus.textContent = `Selected Module Topic: ${btn.dataset.action}`;
+    });
+  </script>
+</body>
+</html>
