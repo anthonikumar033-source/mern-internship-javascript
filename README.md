@@ -2,9 +2,9 @@
 
 *Author:* ANTHONIKUMAR M  
 *College:* Sri Sairam Engineering College, Chennai  
-*Practice Repository (Modules 1–20):* [https://github.com/anthonikumar033/mern-internship-javascript](https://github.com/anthonikumar033/mern-internship-javascript)  
-*Mini Project Repository (Quiz App):* [https://github.com/anthonikumar033/quiz-app](https://github.com/anthonikumar033/quiz-app)  
-*Live Quiz App Website:* [https://anthonikumar033.github.io/quiz-app/](https://anthonikumar033.github.io/quiz-app/)
+*Practice Repository (Modules 1–20):* [https://github.com/anthonikumar033-source/mern-internship-javascript](https://github.com/anthonikumar033-source/mern-internship-javascript)  
+*Mini Project Repository (Quiz App):* [https://github.com/anthonikumar033-source/quiz](https://github.com/anthonikumar033-source/quiz)  
+*Live Quiz App Website:* [https://anthonikumar033-source.github.io/quiz/](https://anthonikumar033-source.github.io/quiz/)
 
 Complete solutions for Modules 1–20 of the APK Infotech Full Stack Web Development Internship JavaScript Study Guide.
 
